@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteBuddy — a little mascot that notices what happens on your page</title>
+  <meta name="description" content="Free mascot for any website. One script tag. It frowns at form errors, cheers when someone buys, naps when nobody's around. No framework, no API key.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=4">
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="./" id="brand">SiteBuddy</a>
+      <div class="nav-links">
+        <a href="#notices">What it notices</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/yashahir9274/sitebuddy">GitHub</a>
+        <a class="btn btn-small btn-primary" href="builder.html">Make your mascot</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Your website, now with a face.</h1>
+        <p>A small mascot that frowns at form errors, cheers when someone buys, and naps when nobody's around. One script tag. Free.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="builder.html">Make your mascot</a>
+          <a class="btn" href="#install">Get the script tag</a>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="stage-floor" aria-hidden="true"></div>
+        <span class="stage-note">Poke it to see its faces.</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="shell"><aside class="ad-slot" aria-label="Advertisement">Ad space</aside></div>
+
+  <section class="section" id="notices">
+    <div class="shell">
+      <h2>It notices things</h2>
+      <p class="lede">The buddy in the corner of this page is live. Try each one and watch it react.</p>
+      <ul class="triggers">
+        <li>
+          <h3>A form mistake</h3>
+          <p>Someone types a bad email or skips a required field. It looks worried and says what to check.</p>
+          <form class="try" onsubmit="event.preventDefault()">
+            <input type="email" required placeholder="Type a bad email" aria-label="Email">
+            <button class="btn btn-small" type="submit">Subscribe</button>
+          </form>
+        </li>
+        <li>
+          <h3>A sale</h3>
+          <p>Add to cart, sign up, any button you tag. It hops and throws confetti. Works with Shopify and WooCommerce buttons out of the box.</p>
+          <div class="try"><button class="btn btn-small" type="button" data-buddy="celebrate" data-buddy-say="Good choice, that one sells out.">Add to cart</button></div>
+        </li>
+        <li>
+          <h3>A dark page</h3>
+          <p>When your site switches to dark mode, it puts on sunglasses.</p>
+          <div class="try"><button class="btn btn-small" type="button" id="themeToggle" aria-pressed="false">Turn on dark mode</button></div>
+        </li>
+        <li>
+          <h3>Nobody's around</h3>
+          <p>No mouse, no keys for a while and it falls asleep. Any movement wakes it up.</p>
+          <p class="hint">Sit still for 20 seconds.</p>
+        </li>
+        <li>
+          <h3>A visitor leaving</h3>
+          <p>The cursor heads for the browser tabs. It shows your message once, like a last-chance offer.</p>
+          <p class="hint">Move your mouse up past the top of the page.</p>
+        </li>
+        <li>
+          <h3>Coming back</h3>
+          <p>Someone switches tabs and returns. It says welcome back.</p>
+          <p class="hint">Open another tab for 10 seconds, then return.</p>
+        </li>
+        <li>
+          <h3>A lost visitor</h3>
+          <p>On your 404 page it looks confused and links back home. No setup.</p>
+          <div class="try"><a class="btn btn-small" href="404.html">Open a 404 page</a></div>
+        </li>
+        <li>
+          <h3>The end of the page</h3>
+          <p>A visitor reads all the way down. It waves.</p>
+          <p class="hint">Scroll to the bottom.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="shell install">
+      <div>
+        <h2>One line, any site</h2>
+        <p class="lede">Paste it before <code>&lt;/body&gt;</code>. No npm, no React, no account, no API key.</p>
+        <p class="works-on">Works on WordPress, Shopify, Webflow, Wix, Squarespace, Blogger and plain HTML. Under 10 KB gzipped.</p>
+      </div>
+      <div class="code">
+        <button class="btn btn-small" type="button" id="copySnippet">Copy</button>
+        <pre id="snippet"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="your-face">
+    <div class="shell install">
+      <div>
+        <h2>Or make it you</h2>
+        <p class="lede">Put your own face on your site. It turns toward the cursor, smiles at a sale and looks worried at a form error, just like the drawn ones.</p>
+      </div>
+      <ul class="triggers">
+        <li style="grid-template-columns:1fr">
+          <h3>Selfie, free</h3>
+          <p>Your webcam takes 12 quick photos while the builder tells you where to look. The photos never leave your computer.</p>
+        </li>
+        <li style="grid-template-columns:1fr">
+          <h3>AI from one photo</h3>
+          <p>Upload one photo and AI draws you as a cartoon, clay figure or pixel art in all 12 poses. It uses your own OpenAI key, which stays in your browser.</p>
+          <div><a class="btn btn-small btn-primary" href="builder.html?look=face">Make my face mascot</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="shell">
+      <h2>Start from one of these</h2>
+      <p class="lede">Open one in the builder, change the colour to your brand, and copy your tag.</p>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <div class="shell"><aside class="ad-slot" aria-label="Advertisement">Ad space</aside></div>
+
+  <div class="shell">
+    <footer>
+      <span>SiteBuddy is free and open source under the MIT license.</span>
+      <a href="https://github.com/yashahir9274/sitebuddy">Star it on GitHub</a>
+    </footer>
+  </div>
+
+  <script src="assets/presets.js?v=4"></script>
+  <!-- The live buddy in the corner: this is exactly what a site owner pastes. -->
+  <script src="src/sitebuddy.js?v=4"
+    data-name="Sunny"
+    data-idle="20000"
+    data-greeting="Hi! I react to stuff on this page."
+    data-exit-message="Leaving already? The builder is free, take a look."
+    data-tips="Poke me again.|I nap when you stop moving.|Try the form above with a bad email."></script>
+  <script>
+    (function () {
+      var presets = window.BUDDY_PRESETS;
+
+      // Logo mark
+      document.getElementById('brand').insertAdjacentHTML('afterbegin', SiteBuddy.render(presets[0], 'happy'));
+
+      // Big hero mascot that cycles faces when poked
+      var moods = ['happy', 'worried', 'confused', 'wave', 'sleep', 'poke'];
+      var i = 0;
+      var hero = SiteBuddy.create(Object.assign({}, presets[1], {
+        position: 'inline', target: '#stage', size: 280, events: false, dismissible: false
+      }));
+      hero.poke = function () { hero.react(moods[i++ % moods.length], 1600); };
+
+      // Install snippet
+      var tag = '<script src="' + window.SITEBUDDY_CDN + '"\n  data-shape="cat" data-color="#F7A8C4"\n  data-greeting="Hi there!"><\/script>';
+      var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      document.getElementById('snippet').innerHTML = esc(tag)
+        .replace(/(&lt;\/?script)/g, '<span class="tag">$1</span>')
+        .replace(/([\w-]+)=(".*?")/g, '<span class="attr">$1</span>=<span class="str">$2</span>');
+      document.getElementById('copySnippet').addEventListener('click', function (e) {
+        navigator.clipboard.writeText(tag).then(function () {
+          e.target.textContent = 'Copied';
+          SiteBuddy.main && SiteBuddy.main.react('happy', 1600).say('Copied! Paste it before </body>.');
+          setTimeout(function () { e.target.textContent = 'Copy'; }, 1800);
+        });
+      });
+
+      // Gallery
+      var grid = document.getElementById('galleryGrid');
+      presets.forEach(function (p) {
+        var a = document.createElement('a');
+        a.href = 'builder.html?' + window.buddyQuery(p);
+        a.innerHTML = SiteBuddy.render(p) + '<b></b><span>Open in builder</span>';
+        a.querySelector('b').textContent = p.name;
+        grid.appendChild(a);
+      });
+
+      // Dark mode toggle (the buddy watches data-theme on <html>)
+      var t = document.getElementById('themeToggle');
+      t.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        t.setAttribute('aria-pressed', String(dark));
+        t.textContent = dark ? 'Turn off dark mode' : 'Turn on dark mode';
+      });
+    })();
+  </script>
+</body>
+</html>

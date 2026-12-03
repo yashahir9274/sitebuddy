@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make your mascot — SiteBuddy</title>
+  <meta name="description" content="Design a free mascot for your website in the browser and copy one line of code. No sign-up, no API key.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <style>
+    .builder { display: grid; grid-template-columns: 1fr 420px; gap: 40px; align-items: start; padding: 10px 0 60px; }
+    .preview { position: sticky; top: 20px; }
+    .preview h1 { font: 800 clamp(2.2rem, 4.4vw, 3.4rem)/1 var(--display); font-stretch: 82%; letter-spacing: -.035em; margin: 0 0 10px; }
+    .preview > p { color: var(--soft); margin: 0 0 20px; }
+    .pv-stage {
+      position: relative; display: grid; place-items: center; min-height: 380px; padding-top: 60px;
+      background: var(--paper); border: 2.5px solid var(--line); border-radius: 28px;
+    }
+    .moods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .panel { display: grid; gap: 26px; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend, .field > label { display: block; font: 800 1.05rem/1 var(--display); margin-bottom: 10px; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { cursor: pointer; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips span {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 11px;
+      border: 2.5px solid color-mix(in srgb, var(--line) 25%, transparent); background: var(--paper); font-weight: 700; font-size: .95rem;
+    }
+    .chips span svg { width: 30px; }
+    .chips input:checked + span { border-color: var(--line); box-shadow: 2px 3px 0 var(--line); }
+    .chips input:focus-visible + span { outline: 3px solid var(--grape); outline-offset: 2px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .swatches button { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--line); cursor: pointer; padding: 0; }
+    .swatches button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ground), 0 0 0 6px var(--line); }
+    .swatches input[type=color] { width: 44px; height: 36px; border: 2.5px solid var(--line); border-radius: 10px; padding: 2px; background: var(--paper); cursor: pointer; }
+    .field input[type=text], .field textarea, .field select {
+      width: 100%; font: inherit; padding: 10px 12px; border-radius: 11px; border: 2.5px solid var(--line); background: var(--paper); color: var(--ink);
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field small { display: block; color: var(--soft); margin-top: 6px; }
+    .big-chips span { padding: 12px 16px; font-size: 1rem; }
+    .note { margin: 0; color: var(--soft); font-size: .95rem; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .check { display: flex !important; align-items: center; gap: 8px; font: 400 .95rem var(--body) !important; margin: 10px 0 0 !important; }
+    .status { margin: 0; font-weight: 700; min-height: 1.2em; }
+    .status.error, .error-text { color: #C2272D; }
+    html[data-theme="dark"] .error-text { color: #FF8A8A; }
+    html[data-theme="dark"] .status.error { color: #FF8A8A; }
+    .howto { border: 2.5px solid color-mix(in srgb, var(--line) 25%, transparent); border-radius: 14px; padding: 10px 14px; background: var(--paper); }
+    .howto summary { cursor: pointer; font-weight: 700; }
+    .howto ol { margin: 10px 0 4px; padding-left: 20px; }
+    .howto li { margin-bottom: 6px; }
+    .photo-preview { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 2.5px solid var(--line); margin-top: 10px; }
+    .cam { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #1D2420; border: 2.5px solid var(--line); }
+    .cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; opacity: 0; }
+    .cam.on video { opacity: 1; }
+    .cam-ring { position: absolute; left: 50%; top: 48%; width: 60%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px dashed rgba(255,255,255,.85); border-radius: 50%; }
+    .cam-count { position: absolute; inset: 0; display: grid; place-items: center; font: 800 6rem/1 var(--display); color: #fff; text-shadow: 0 3px 0 #1D2420; pointer-events: none; }
+    .cam.flash::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: .7; }
+    .cam-say { margin: 0; font: 800 1.25rem/1.2 var(--display); }
+    .frames-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .link { all: unset; cursor: pointer; text-decoration: underline; color: var(--soft); font-size: .9rem; }
+    .link:focus-visible { outline: 3px solid var(--grape); }
+    .face-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; }
+    .face-cell {
+      all: unset; cursor: pointer; position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--paper);
+      border: 2px dashed color-mix(in srgb, var(--line) 30%, transparent); display: grid; place-items: center; overflow: hidden;
+    }
+    .face-cell img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
+    .face-cell span { position: relative; font-size: .75rem; font-weight: 700; color: var(--soft); }
+    .face-cell.done { border-style: solid; }
+    .face-cell.done span { align-self: end; background: var(--paper); border-radius: 6px; padding: 0 5px; margin-bottom: 4px; color: var(--ink); }
+    .face-cell.current { border: 2.5px solid var(--grape); }
+    .face-cell.working { animation: pulse 1s ease-in-out infinite alternate; }
+    @keyframes pulse { to { background: color-mix(in srgb, var(--grape) 18%, var(--paper)); } }
+    .face-cell:focus-visible { outline: 3px solid var(--grape); outline-offset: 2px; }
+    .out { display: grid; gap: 12px; }
+    .out .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .builder { grid-template-columns: 1fr; }
+      .preview { position: static; }
+      .pv-stage { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="./" id="brand">SiteBuddy</a>
+      <div class="nav-links">
+        <a href="./#notices">What it notices</a>
+        <a href="https://github.com/yashahir9274/sitebuddy">GitHub</a>
+      </div>
+    </nav>
+
+    <main class="builder">
+      <section class="preview" aria-label="Preview">
+        <h1>Make your mascot</h1>
+        <p>Pick the parts, match your brand colour, copy one line. Free, no sign-up.</p>
+        <div class="pv-stage" id="pvStage"></div>
+        <div class="moods" role="group" aria-label="Preview a reaction">
+          <button class="btn btn-small" data-mood="happy" data-say="Thanks for your order!">Sale</button>
+          <button class="btn btn-small" data-mood="worried" data-say="Hmm, check that email.">Form error</button>
+          <button class="btn btn-small" data-mood="sleep">Asleep</button>
+          <button class="btn btn-small" data-mood="wave" data-say="You made it to the end!">Wave</button>
+          <button class="btn btn-small" data-mood="confused" data-say="This page went missing.">404</button>
+          <button class="btn btn-small" id="coolBtn" aria-pressed="false">Dark mode</button>
+        </div>
+      </section>
+
+      <form class="panel" id="panel" onsubmit="event.preventDefault()">
+        <fieldset>
+          <legend>Mascot</legend>
+          <div class="chips big-chips">
+            <label><input type="radio" name="look" value="drawn" checked><span>Drawn character</span></label>
+            <label><input type="radio" name="look" value="face"><span>My face</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" maxlength="24">
+          <small>Screen readers read it out, so pick something friendly.</small>
+        </div>
+
+        <div id="drawnOpts" class="panel">
+          <fieldset><legend>Body</legend><div class="chips" id="c-shape"></div></fieldset>
+          <fieldset>
+            <legend>Colour</legend>
+            <div class="swatches" id="swatches">
+              <input type="color" id="f-color" aria-label="Custom colour">
+            </div>
+          </fieldset>
+          <fieldset><legend>Eyes</legend><div class="chips" id="c-eyes"></div></fieldset>
+          <fieldset><legend>Hat</legend><div class="chips" id="c-hat"></div></fieldset>
+          <fieldset><legend>Extra</legend><div class="chips" id="c-extra"></div></fieldset>
+        </div>
+
+        <div id="faceOpts" class="panel" hidden>
+          <fieldset>
+            <legend>How to make your face</legend>
+            <div class="chips">
+              <label><input type="radio" name="faceMode" value="selfie" checked><span>Selfie (free)</span></label>
+              <label><input type="radio" name="faceMode" value="ai"><span>AI from one photo</span></label>
+            </div>
+          </fieldset>
+
+          <div id="selfiePane" class="panel">
+            <p class="note">Your camera takes 12 quick photos: looking left, right, up, down, smiling, surprised and more. The photos stay on this computer.</p>
+            <div class="cam" id="camBox">
+              <video id="camVideo" autoplay playsinline muted tabindex="-1"></video>
+              <div class="cam-ring" aria-hidden="true"></div>
+              <div class="cam-count" id="camCount" aria-live="assertive"></div>
+            </div>
+            <p class="cam-say" id="camSay" aria-live="polite"></p>
+            <div class="row">
+              <button class="btn btn-primary" type="button" id="camStart">Start camera</button>
+              <button class="btn" type="button" id="camShoot" disabled>Take photo</button>
+            </div>
+            <p class="status" id="selfieStatus" role="status"></p>
+          </div>
+
+          <div id="aiPane" class="panel" hidden>
+            <p class="note">Upload one clear photo of your face. AI draws you as a mascot with all 12 faces. It uses your own OpenAI key, so OpenAI bills you directly and we never see your key.</p>
+            <details class="howto">
+              <summary>How to get an OpenAI key</summary>
+              <ol>
+                <li>Sign in at <a href="https://platform.openai.com/" target="_blank" rel="noopener">platform.openai.com</a>.</li>
+                <li>Add a payment method under Settings, Billing. Image generation needs credit on your account.</li>
+                <li>Open <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API keys</a> and click Create new secret key.</li>
+                <li>Copy the key (it starts with <code>sk-</code>) and paste it below.</li>
+                <li>If OpenAI says your organization must be verified to use image models, verify it in Settings, Organization, then try again.</li>
+              </ol>
+            </details>
+            <div class="field">
+              <label for="aiKey">Your OpenAI API key</label>
+              <input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="sk-...">
+              <label class="check"><input type="checkbox" id="aiRemember"> Remember it in this browser</label>
+              <small>Your key and photo go straight from your browser to OpenAI. Nothing is sent to SiteBuddy.</small>
+            </div>
+            <div class="field">
+              <label for="aiPhoto">Your photo</label>
+              <input type="file" id="aiPhoto" accept="image/png,image/jpeg,image/webp">
+              <small>Face the camera, good light, one person. JPG, PNG or WebP.</small>
+              <img id="aiPhotoPreview" class="photo-preview" alt="Your photo" hidden>
+            </div>
+            <fieldset>
+              <legend>Style</legend>
+              <div class="chips">
+                <label><input type="radio" name="aiStyle" value="photo" checked><span>Real photo</span></label>
+                <label><input type="radio" name="aiStyle" value="cartoon"><span>Cartoon</span></label>
+                <label><input type="radio" name="aiStyle" value="chibi"><span>Chibi</span></label>
+                <label><input type="radio" name="aiStyle" value="clay"><span>3D clay</span></label>
+                <label><input type="radio" name="aiStyle" value="pixel"><span>Pixel</span></label>
+                <label><input type="radio" name="aiStyle" value="flat"><span>Flat</span></label>
+              </div>
+              <small class="note">Real photo keeps your actual photo and only changes the expression. The others draw you in that style.</small>
+            </fieldset>
+            <div class="field">
+              <label for="aiExtra">Extra instructions for the AI</label>
+              <textarea id="aiExtra" maxlength="600" placeholder="Example: keep my red turban and beard exactly. I wear round black glasses. Keep my blue shirt."></textarea>
+              <small>Added to every one of the 12 requests. Describe anything the AI keeps getting wrong.</small>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="aiQuality">Quality</label>
+                <select id="aiQuality"><option value="low">Low (cheapest)</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+              </div>
+              <div class="field">
+                <label for="aiModel">Image model</label>
+                <select id="aiModel"><option value="gpt-image-1">gpt-image-1</option></select>
+              </div>
+            </div>
+            <div class="row" style="align-items:center"><small class="note" id="aiModelNote" style="flex:1">Paste your key and we'll list the image models it can use.</small><button class="link" type="button" id="aiModelRefresh">Reload list</button></div>
+            <p class="note">This makes 12 images on your OpenAI account. Check OpenAI's image pricing before you start.</p>
+            <button class="btn btn-primary" type="button" id="aiGo" disabled>Draw my 12 faces</button>
+            <p class="status" id="aiStatus" role="status"></p>
+          </div>
+
+          <div>
+            <div class="frames-head"><b id="faceCount"></b><button class="link" type="button" id="faceClear">Start over</button></div>
+            <div class="face-grid" id="faceFrames"></div>
+            <small class="note">Click a face to redo just that one.</small>
+          </div>
+          <button class="btn" type="button" id="faceDownload" disabled>Download face image</button>
+          <div class="field">
+            <label for="f-sprite">Link to your face image</label>
+            <input type="text" id="f-sprite" placeholder="https://yoursite.com/uploads/sitebuddy-face.png" spellcheck="false">
+            <small>Upload the downloaded image to your site (WordPress Media Library, Shopify Files, or any hosting) and paste its link here. Your script tag uses it.</small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-position">Corner</label>
+          <select id="f-position" name="position">
+            <option value="bottom-right">Bottom right</option>
+            <option value="bottom-left">Bottom left</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-greeting">Greeting</label>
+          <input type="text" id="f-greeting" name="greeting" maxlength="90" placeholder="Hi! Need a hand?">
+          <small>Said once when the page opens. Leave empty for none.</small>
+        </div>
+        <div class="field">
+          <label for="f-exit">Message when someone is leaving</label>
+          <input type="text" id="f-exit" name="exitMessage" maxlength="120" placeholder="Wait! Use code HELLO10 for 10% off.">
+        </div>
+        <div class="field">
+          <label for="f-tips">Lines it says when poked</label>
+          <textarea id="f-tips" name="tips" placeholder="One per line"></textarea>
+        </div>
+
+        <div class="out">
+          <div class="field"><label for="snippet">Your script tag</label></div>
+          <div class="code"><pre id="snippet"></pre></div>
+          <div class="row">
+            <button class="btn btn-primary" type="button" id="copyTag">Copy script tag</button>
+            <button class="btn" type="button" id="copyLink">Copy share link</button>
+            <button class="btn" type="button" id="shuffle">Shuffle</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <aside class="ad-slot" aria-label="Advertisement">Ad space</aside>
+    <footer>
+      <span>Free and open source under the MIT license.</span>
+      <a href="https://github.com/yashahir9274/sitebuddy">Star it on GitHub</a>
+    </footer>
+  </div>
+
+  <script src="assets/presets.js?v=4"></script>
+  <script src="src/sitebuddy.js?v=4" data-manual></script>
+  <script src="assets/face.js?v=4"></script>
+  <script>
+    (function () {
+      var OPTS = {
+        shape: [['round', 'Round'], ['square', 'Square'], ['cat', 'Cat'], ['ghost', 'Ghost'], ['bot', 'Robot']],
+        eyes: [['big', 'Big'], ['oval', 'Oval'], ['dot', 'Dots']],
+        hat: [['none', 'None'], ['cap', 'Cap'], ['crown', 'Crown'], ['party', 'Party'], ['beanie', 'Beanie']],
+        extra: [['none', 'None'], ['blush', 'Blush'], ['glasses', 'Glasses'], ['bowtie', 'Bow tie']]
+      };
+      var COLORS = ['#FFC93C', '#FF8A65', '#F7A8C4', '#C3A6FF', '#8FD3FF', '#7BE0A8', '#FFFFFF'];
+
+      // State from the URL (share links and gallery), else the first preset.
+      var q = new URLSearchParams(location.search);
+      var state = Object.assign({ look: 'drawn', sprite: '', position: 'bottom-right', greeting: '', exitMessage: '', tips: [] }, window.BUDDY_PRESETS[0]);
+      var faceSheet = null; // face image made in this browser (preview only)
+      ['look', 'sprite', 'name', 'shape', 'color', 'eyes', 'hat', 'extra', 'position', 'greeting', 'exitMessage'].forEach(function (k) {
+        if (q.get(k)) state[k] = q.get(k);
+      });
+      if (q.get('tips')) state.tips = q.get('tips').split('|');
+      if (!/^#[0-9a-f]{6}$/i.test(state.color)) state.color = '#FFC93C';
+
+      document.getElementById('brand').insertAdjacentHTML('afterbegin', SiteBuddy.render(window.BUDDY_PRESETS[0], 'happy'));
+
+      var buddy = SiteBuddy.create(Object.assign({}, state, {
+        position: 'inline', target: '#pvStage', size: 260, events: false, dismissible: false
+      }));
+
+      // Build chip groups
+      Object.keys(OPTS).forEach(function (key) {
+        var box = document.getElementById('c-' + key);
+        OPTS[key].forEach(function (pair) {
+          var l = document.createElement('label');
+          l.innerHTML = '<input type="radio" name="' + key + '" value="' + pair[0] + '"><span></span>';
+          l.querySelector('span').textContent = pair[1];
+          if (pair[0] === state[key]) l.querySelector('input').checked = true;
+          box.appendChild(l);
+        });
+      });
+
+      function drawShapeThumbs() {
+        document.querySelectorAll('#c-shape span').forEach(function (s, i) {
+          var shape = OPTS.shape[i][0];
+          s.innerHTML = SiteBuddy.render({ shape: shape, color: state.color, eyes: 'dot', extra: 'none' }) + OPTS.shape[i][1];
+        });
+      }
+
+      // Swatches
+      var sw = document.getElementById('swatches'), picker = document.getElementById('f-color');
+      COLORS.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.style.background = c; b.dataset.color = c;
+        b.setAttribute('aria-label', 'Colour ' + c);
+        b.addEventListener('click', function () { state.color = c; update(); });
+        sw.insertBefore(b, picker);
+      });
+      picker.addEventListener('input', function () { state.color = picker.value.toUpperCase(); update(); });
+
+      // Text fields
+      var fields = { name: 'f-name', position: 'f-position', greeting: 'f-greeting', exitMessage: 'f-exit' };
+      Object.keys(fields).forEach(function (k) {
+        var el = document.getElementById(fields[k]);
+        el.value = state[k] || '';
+        el.addEventListener('input', function () { state[k] = el.value; update(); });
+      });
+      var tipsEl = document.getElementById('f-tips');
+      tipsEl.value = state.tips.join('\n');
+      tipsEl.addEventListener('input', function () {
+        state.tips = tipsEl.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+        update();
+      });
+
+      document.getElementById('panel').addEventListener('change', function (e) {
+        if (e.target.type !== 'radio' || ['look', 'shape', 'eyes', 'hat', 'extra'].indexOf(e.target.name) < 0) return;
+        state[e.target.name] = e.target.value;
+        update();
+        buddy.react('poke', 500);
+      });
+
+      // Reaction preview buttons
+      document.querySelectorAll('[data-mood]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          buddy.react(b.dataset.mood, b.dataset.mood === 'sleep' ? 3000 : 2200);
+          if (b.dataset.say) buddy.say(b.dataset.say, 2400);
+        });
+      });
+      var coolBtn = document.getElementById('coolBtn');
+      coolBtn.addEventListener('click', function () {
+        buddy.cool = !buddy.cool; buddy._render();
+        coolBtn.setAttribute('aria-pressed', String(buddy.cool));
+      });
+
+      document.getElementById('shuffle').addEventListener('click', function () {
+        var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+        ['shape', 'eyes', 'hat', 'extra'].forEach(function (k) {
+          state[k] = pick(OPTS[k])[0];
+          document.querySelector('input[name="' + k + '"][value="' + state[k] + '"]').checked = true;
+        });
+        state.color = pick(COLORS);
+        update();
+        buddy.react('happy', 1200);
+      });
+
+      function attr(k, v) { return '\n  data-' + k.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }) + '="' + String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"'; }
+
+      function tag() {
+        var s = '<script src="' + window.SITEBUDDY_CDN + '"';
+        s += attr('name', state.name || 'Buddy');
+        if (state.look === 'face') {
+          s += attr('sprite', state.sprite || 'PASTE-THE-LINK-TO-YOUR-FACE-IMAGE');
+        } else {
+          s += attr('shape', state.shape) + attr('color', state.color) + attr('eyes', state.eyes);
+          if (state.hat !== 'none') s += attr('hat', state.hat);
+          s += attr('extra', state.extra);
+        }
+        if (state.position !== 'bottom-right') s += attr('position', state.position);
+        if (state.greeting) s += attr('greeting', state.greeting);
+        if (state.exitMessage) s += attr('exitMessage', state.exitMessage);
+        if (state.tips.length) s += attr('tips', state.tips.join('|'));
+        return s + '><\/script>';
+      }
+
+      function shareLink() {
+        var p = new URLSearchParams();
+        if (state.look === 'face') p.set('look', 'face');
+        if (/^https?:\/\//.test(state.sprite)) p.set('sprite', state.sprite);
+        ['name', 'shape', 'color', 'eyes', 'hat', 'extra', 'position', 'greeting', 'exitMessage'].forEach(function (k) { if (state[k]) p.set(k, state[k]); });
+        if (state.tips.length) p.set('tips', state.tips.join('|'));
+        return location.origin + location.pathname + '?' + p.toString();
+      }
+
+      function update() {
+        var face = state.look === 'face';
+        document.getElementById('drawnOpts').hidden = face;
+        document.getElementById('faceOpts').hidden = !face;
+        document.getElementById('shuffle').hidden = face;
+        if (!face) FaceStudio.stop();
+        buddy.set({ shape: state.shape, color: state.color, eyes: state.eyes, hat: state.hat, extra: state.extra, name: state.name || 'Buddy', tips: state.tips,
+          sprite: face ? (faceSheet || (/^https?:\/\//.test(state.sprite) ? state.sprite : '')) : '' });
+        picker.value = state.color.length === 7 ? state.color : '#FFC93C';
+        sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.color.toLowerCase() === state.color.toLowerCase())); });
+        drawShapeThumbs();
+        document.getElementById('snippet').textContent = tag();
+        history.replaceState(null, '', '?' + shareLink().split('?')[1]);
+      }
+
+      function flash(btn, text) {
+        var old = btn.textContent; btn.textContent = text;
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      }
+      document.getElementById('copyTag').addEventListener('click', function (e) {
+        navigator.clipboard.writeText(tag()).then(function () {
+          flash(e.target, 'Copied');
+          buddy.react('happy', 1800).say('Paste me before </body>.');
+        });
+      });
+      document.getElementById('copyLink').addEventListener('click', function (e) {
+        navigator.clipboard.writeText(shareLink()).then(function () { flash(e.target, 'Link copied'); });
+      });
+
+      document.querySelector('input[name="look"][value="' + (state.look === 'face' ? 'face' : 'drawn') + '"]').checked = true;
+      var spriteEl = document.getElementById('f-sprite');
+      spriteEl.value = state.sprite;
+      spriteEl.addEventListener('input', function () { state.sprite = spriteEl.value.trim(); update(); });
+      FaceStudio.init({ onSheet: function (d) { faceSheet = d; update(); } });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
