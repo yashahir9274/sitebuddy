@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=4">
+  <link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
   <div class="shell">
@@ -119,7 +119,7 @@
         </li>
         <li style="grid-template-columns:1fr">
           <h3>AI from one photo</h3>
-          <p>Upload one photo and AI draws you as a cartoon, clay figure or pixel art in all 12 poses. It uses your own OpenAI key, which stays in your browser.</p>
+          <p>Upload one photo and AI makes all 12 expressions from it, as your real photo or as a cartoon, clay figure or pixel art. It uses your own OpenAI key, which stays in your browser.</p>
           <div><a class="btn btn-small btn-primary" href="builder.html?look=face">Make my face mascot</a></div>
         </li>
       </ul>
@@ -143,9 +143,9 @@
     </footer>
   </div>
 
-  <script src="assets/presets.js?v=4"></script>
+  <script src="assets/presets.js?v=5"></script>
   <!-- The live buddy in the corner: this is exactly what a site owner pastes. -->
-  <script src="src/sitebuddy.js?v=4"
+  <script src="src/sitebuddy.js?v=5"
     data-name="Sunny"
     data-idle="20000"
     data-greeting="Hi! I react to stuff on this page."
@@ -169,9 +169,10 @@
       // Install snippet
       var tag = '<script src="' + window.SITEBUDDY_CDN + '"\n  data-shape="cat" data-color="#F7A8C4"\n  data-greeting="Hi there!"><\/script>';
       var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      // Colour attributes first, then the tag names, so one step never re-colours the other's markup.
       document.getElementById('snippet').innerHTML = esc(tag)
-        .replace(/(&lt;\/?script)/g, '<span class="tag">$1</span>')
-        .replace(/([\w-]+)=(".*?")/g, '<span class="attr">$1</span>=<span class="str">$2</span>');
+        .replace(/([\w-]+)=(".*?")/g, '<span class="attr">$1</span>=<span class="str">$2</span>')
+        .replace(/(&lt;\/?script)/g, '<span class="tag">$1</span>');
       document.getElementById('copySnippet').addEventListener('click', function (e) {
         navigator.clipboard.writeText(tag).then(function () {
           e.target.textContent = 'Copied';

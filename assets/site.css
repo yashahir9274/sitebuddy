@@ -109,6 +109,7 @@ a { color: inherit; }
   border: 2.5px solid var(--line);
 }
 .code pre { margin: 0; white-space: pre-wrap; word-break: break-all; }
+.code .btn + pre { padding-top: 40px; }
 .code .btn { position: absolute; top: 12px; right: 12px; }
 .code .tag { color: #FF9EC4; } .code .attr { color: #FFD66B; } .code .str { color: #8FE3B4; }
 .works-on { color: var(--soft); margin-top: 18px; }
